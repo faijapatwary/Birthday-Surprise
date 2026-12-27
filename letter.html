@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter From The Heart 💌</title>
+
+<!-- Handwritten fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* Background */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #F3E7DF;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+    color: #795B50;
+}
+
+/* Floating decorations */
+
+.decor {
+    position: fixed;
+    font-size: 25px;
+    opacity: 0.55;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.decor1 {
+    top: 12%;
+    left: 12%;
+}
+
+.decor2 {
+    top: 20%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.decor3 {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.decor4 {
+    bottom: 12%;
+    right: 14%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+/* Heading */
+
+.small-heading {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #B18D7E;
+    margin-bottom: 35px;
+}
+
+/* Envelope */
+
+.envelope-area {
+    position: relative;
+    width: 220px;
+    height: 145px;
+    margin: 70px auto 35px;
+    perspective: 800px;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #DDBBAA;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(120, 80, 60, 0.15);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #EACDBD;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #D7AE9C;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 4;
+}
+
+/* Envelope flap */
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    background: #CFA28F;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 5;
+}
+
+/* Heart seal */
+
+.seal {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    z-index: 6;
+    transition: opacity 0.3s;
+}
+
+/* Open animation */
+
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.open .seal {
+    opacity: 0;
+}
+
+/* Envelope text */
+
+h1 {
+    font-size: 32px;
+    color: #795B50;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #A88A7D;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    background: #B88F7D;
+    color: white;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 15px rgba(150, 100, 80, 0.15);
+}
+
+button:hover {
+    background: #987361;
+    transform: translateY(-3px);
+}
+
+/* Letter paper */
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 35px 30px;
+    background: #FFF9F2;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(110, 75, 60, 0.13);
+    text-align: left;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.letter.show {
+    display: block;
+    animation: letterReveal 1s ease forwards;
+}
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    color: #986F60;
+    margin-bottom: 20px;
+}
+
+.letter-content {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #71584F;
+    white-space: pre-wrap;
+    min-height: 180px;
+}
+
+.signature {
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    color: #986F60;
+    margin-top: 25px;
+    text-align: right;
+}
+
+.next-button {
+    display: none;
+    margin: 30px auto 0;
+}
+
+.next-button.show {
+    display: block;
+    animation: letterReveal 0.8s ease forwards;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter-content {
+        font-size: 21px;
+    }
+
+    .decor {
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Decorations -->
+
+<div class="decor decor1">♡</div>
+<div class="decor decor2">✦</div>
+<div class="decor decor3">🎀</div>
+<div class="decor decor4">♡</div>
+
+
+<div class="container">
+
+    <p class="small-heading">
+        ✧ A LITTLE MESSAGE FOR YOU ✧
+    </p>
+
+    <h1>You've got a letter! 💌</h1>
+
+    <p class="subtitle">
+        Just a little special 🤏🏻 ...
+    </p>
+
+
+    <!-- Envelope -->
+
+    <div class="envelope-area" id="envelopeArea">
+
+        <div class="envelope"></div>
+
+        <div class="flap"></div>
+
+        <div class="seal">🥪</div>
+
+    </div>
+
+
+    <!-- Open button -->
+
+    <button id="openButton" onclick="openLetter()">
+        Open Me 
+    </button>
+
+
+    <!-- Letter -->
+
+    <div class="letter" id="letter">
+
+        <h2>Dear Rajputtur, ♡</h2>
+
+        <div class="letter-content" id="typedText"></div>
+
+        <div class="signature" id="signature"></div>
+
+    </div>
+
+
+<!-- Your Special Gift Button -->
+
+<button class="next-button" id="nextButton"
+    onclick="window.location.href='surprise.html'">
+
+    Your Special Gift 🎁
+
+</button>
+
+</div>
+
+
+
+
+<script>
+
+// Your birthday letter
+
+const letterMessage = `Happy Birthday! 🎂
+
+I honestly don't know how to explain what you truly mean to me, because some feelings are simply too deep for words. You came into my life so quietly, without making a big entrance, but somehow, you've become one of the most beautiful parts of my everyday life. With you around, everything feels a little lighter, and even the hardest days don't seem that difficult.
+
+Thank you for being you. 😌 And seriously, you paji chele, tumi na thakle amar ki hoto! Sometimes I wonder how I got so lucky to have someone like you in my life.
+
+In a world full of noise, you feel like a little piece of peace. You notice my moods, understand my silences, listen to my random stories, and care in ways you probably don't even realize. It's the little things you do that mean more to me than you could ever imagine.
+
+You're not just someone I talk to. You're one of the first people I want to tell when something good happens, and someone whose presence makes difficult moments feel a little easier. And hey, don't get too proud reading this! You should know how lucky YOU are to have me too. 😉
+
+I promise to always respect you, try to understand you even when we don't agree, cheer for you, and support you through all the little and big chapters of life.
+
+Ohhh, and wait! Very important things I almost forgot to mention. You are looking good, handsome baccha! Also, your smile is genuinely one of my favourite things. I hope you keep smiling through all the beautiful moments life brings you. And when you're sad, remember that you don't always have to pretend to be okay. You deserve care and kindness on those days too. ♡
+I hope wonderful people continue to find their way into your life. People you can love wholeheartedly, laugh endlessly with, learn from, and grow alongside. I hope you get opportunities that excite you, dreams that come true, and little reasons to be happy even on ordinary days.
+
+May this new year of your life hold you gently, return all the kindness you give to the world, and remind you again and again that your existence is something worth celebrating.
+
+
+Stay silly, stay kind, stay handsome (obviously), and never stop being the person you are.
+
+Once again, Happy Birthday! 🎉`;
+
+const signatureText = "With lots of wishes, 🧟‍♀️";
+
+
+
+
+// Open envelope
+
+function openLetter() {
+
+    const envelope =
+        document.getElementById("envelopeArea");
+
+    const letter =
+        document.getElementById("letter");
+
+    const button =
+        document.getElementById("openButton");
+
+    envelope.classList.add("open");
+
+    button.style.display = "none";
+
+    // Show letter after envelope animation
+
+    setTimeout(function() {
+
+        letter.classList.add("show");
+
+        typeLetter();
+
+    }, 1000);
+
+}
+
+
+// Typing animation
+
+function typeLetter() {
+
+    const textElement =
+        document.getElementById("typedText");
+
+    const signature =
+        document.getElementById("signature");
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    let index = 0;
+
+    function type() {
+
+        if (index < letterMessage.length) {
+
+            textElement.textContent +=
+                letterMessage.charAt(index);
+
+            index++;
+
+            setTimeout(type, 35);
+
+        } else {
+
+            signature.textContent = signatureText;
+
+            nextButton.classList.add("show");
+
+        }
+
+    }
+
+    type();
+
+}
+
+</script>
+
+</body>
+</html>

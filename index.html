@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Rajputtur..👽</title>
+
+<style>
+
+/* =================================
+   1. BASIC STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    font-family: 'Trebuchet MS', sans-serif;
+
+    /* Main background color */
+    background: #EAD8CD;
+
+    position: relative;
+}
+
+
+/* Soft background glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #F3E7DF 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #DCC4B7 0%,
+            transparent 45%
+        );
+
+    filter: blur(35px);
+    z-index: -2;
+}
+
+
+/* =================================
+   2. FLOATING DECORATIONS
+================================= */
+
+#decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.decoration {
+    position: absolute;
+    bottom: -40px;
+
+    color: #B88F7D;
+    opacity: 0;
+
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   3. MAIN CARD
+================================= */
+
+.passcode-container {
+    width: 90%;
+    max-width: 610px;
+    min-height: 640px;
+
+    padding: 45px 30px;
+
+    background: rgba(255, 249, 244, 0.90);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 60px rgba(120, 85, 70, 0.12);
+
+    backdrop-filter: blur(15px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+}
+
+
+/* =================================
+   4. TOP TEXT AND RIBBON
+================================= */
+
+.top-text {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #A8897C;
+
+    margin-bottom: 28px;
+}
+
+.ribbon {
+    position: absolute;
+    top: 23px;
+    right: 25px;
+
+    font-size: 27px;
+
+    animation: ribbonMove 3s ease-in-out infinite;
+}
+
+@keyframes ribbonMove {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+
+/* =================================
+   5. TEDDY AND CAKE
+================================= */
+
+.teddy-cake {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    font-size: 75px;
+
+    margin-bottom: 25px;
+}
+
+.teddy {
+    animation: teddyBounce 2.5s ease-in-out infinite;
+}
+
+.cake {
+    animation: cakeBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes teddyBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+@keyframes cakeBounce {
+    0%, 100% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+
+/* =================================
+   6. BIRTHDAY HEADING
+================================= */
+
+h1 {
+    font-size: clamp(30px, 5vw, 42px);
+
+    line-height: 1.3;
+
+    color: #795B50;
+
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    color: #A8897C;
+
+    margin-bottom: 35px;
+}
+
+
+/* =================================
+   7. PASSWORD DOTS
+================================= */
+
+.password-dots {
+    display: flex;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+.dot {
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    border: 2px solid #B88F7D;
+
+    background: transparent;
+
+    transition: 0.3s ease;
+}
+
+.dot.filled {
+    background: #B88F7D;
+
+    border-color: #B88F7D;
+
+    transform: scale(1.2);
+
+    box-shadow: 0 0 10px rgba(184,143,125,0.35);
+}
+
+
+/* =================================
+   8. NUMBER KEYPAD
+================================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 68px);
+
+    gap: 15px 22px;
+
+    justify-content: center;
+
+    margin-bottom: 25px;
+}
+
+.number {
+    width: 68px;
+    height: 68px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.95);
+
+    /* Transparent glass effect */
+
+    background: rgba(255,255,255,0.22);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    color: #795B50;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    position: relative;
+
+    overflow: visible;
+
+    box-shadow:
+        0 5px 15px rgba(120,85,70,0.08),
+        inset 0 1px 5px rgba(255,255,255,0.5);
+
+    transition: 0.2s ease;
+}
+
+.number span {
+    position: relative;
+    z-index: 3;
+}
+
+.number:hover {
+    background: rgba(255,255,255,0.48);
+    transform: scale(1.08);
+}
+
+.number:active {
+    transform: scale(0.90);
+}
+
+.backspace {
+    font-size: 21px;
+    color: #987361;
+}
+
+
+/* =================================
+   9. CORRECT NUMBER STARS
+================================= */
+
+.star {
+    position: absolute;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    font-size: 18px;
+
+    animation: starBurst 0.85s ease-out forwards;
+}
+
+@keyframes starBurst {
+
+    0% {
+        opacity: 0;
+        transform: translate(0,0) scale(0.2);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(var(--x), var(--y))
+            rotate(150deg)
+            scale(1.4);
+    }
+}
+
+
+/* =================================
+   10. WRONG NUMBER EMOJI
+================================= */
+
+.wrong-emoji {
+    position: absolute;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    font-size: 32px;
+
+    animation: wrongEffect 1s ease-out forwards;
+}
+
+@keyframes wrongEffect {
+
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.3);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(0.8);
+    }
+}
+
+
+/* =================================
+   11. SHAKE ANIMATION
+================================= */
+
+.shake {
+    animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+    0%,100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+
+/* =================================
+   12. SUCCESS PAGE
+================================= */
+
+.success-screen {
+    display: none;
+
+    width: 90%;
+    max-width: 610px;
+    min-height: 480px;
+
+    padding: 45px 25px;
+
+    background: rgba(255,249,244,0.90);
+
+    border: 1px solid white;
+
+    border-radius: 28px;
+
+    box-shadow: 0 20px 60px rgba(120,85,70,0.12);
+
+    backdrop-filter: blur(15px);
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.success-bear {
+    font-size: 100px;
+
+    animation: teddyBounce 2s infinite;
+}
+
+.success-screen h2 {
+    color: #795B50;
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.success-screen p {
+    color: #A8897C;
+    line-height: 1.8;
+}
+
+.success-screen button {
+    padding: 15px 30px;
+
+    margin-top: 25px;
+
+    background: #B88F7D;
+
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+
+/* =================================
+   13. MOBILE RESPONSIVE
+================================= */
+
+@media(max-width: 500px) {
+
+    .passcode-container {
+        width: 92%;
+        min-height: 610px;
+        padding: 35px 15px;
+    }
+
+    .teddy-cake {
+        font-size: 62px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .keypad {
+        grid-template-columns: repeat(3, 65px);
+        gap: 14px 19px;
+    }
+
+    .number {
+        width: 65px;
+        height: 65px;
+    }
+
+    .top-text {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- Background decorations -->
+
+<div id="decorations"></div>
+
+
+<!-- =================================
+     MAIN PASSWORD PAGE
+================================= -->
+
+<div class="passcode-container" id="passcodePage">
+
+    <div class="ribbon">😜</div>
+
+    <div class="top-text">
+        ✧ A LITTLE BIRTHDAY SURPRISE ✧
+    </div>
+
+
+    <!-- Teddy and Cake -->
+
+    <div class="teddy-cake">
+
+        <div class="teddy">🧸</div>
+
+        <div class="cake">🎂</div>
+
+    </div>
+
+
+    <!-- Birthday heading -->
+
+    <h1>
+        Happy Birthday,<br>
+        Rajputtur!
+    </h1>
+
+    <p class="subtitle">
+        I made a little something just for you —
+    </p>
+
+
+    <!-- Password indicators -->
+
+    <div class="password-dots" id="dots">
+
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+
+    </div>
+
+
+    <!-- Number keypad -->
+
+    <div class="keypad" id="keypad">
+
+        <button class="number" onclick="pressNumber(1)">
+            <span>1</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(2)">
+            <span>2</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(3)">
+            <span>3</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(4)">
+            <span>4</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(5)">
+            <span>5</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(6)">
+            <span>6</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(7)">
+            <span>7</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(8)">
+            <span>8</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(9)">
+            <span>9</span>
+        </button>
+
+        <button class="number backspace"
+                onclick="deleteNumber()">
+            <span>⌫</span>
+        </button>
+
+        <button class="number" onclick="pressNumber(0)">
+            <span>0</span>
+        </button>
+
+        <button class="number backspace"
+                onclick="clearPassword()">
+            <span>↻</span>
+        </button>
+
+    </div>
+
+
+    <div class="top-text" style="margin:0">
+        Would you like to see the next one...?
+    </div>
+
+</div>
+
+
+<!-- =================================
+     SUCCESS PAGE
+================================= -->
+
+<div class="success-screen" id="successPage">
+
+    <div class="ribbon">🧸</div>
+
+    <div class="success-bear">
+        🧸🎂
+    </div>
+
+    <h2>YAYYY! You did it! Rascal Alien🎉</h2>
+
+    <p>
+        You found the secret password!<br>
+        A little birthday magic is waiting for you.
+        ✨
+    </p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 💌
+    </button>
+
+</div>
+
+
+<script>
+
+/* =================================
+   1. SET PASSWORD
+================================= */
+
+// Change your password here
+
+const secretPassword = "0131";
+
+let enteredPassword = "";
+
+
+/* =================================
+   2. SELECT ELEMENTS
+================================= */
+
+const dots = document.querySelectorAll(".dot");
+
+const keypad = document.getElementById("keypad");
+
+const passcodePage =
+    document.getElementById("passcodePage");
+
+const successPage =
+    document.getElementById("successPage");
+
+
+/* =================================
+   3. UPDATE PASSWORD DOTS
+================================= */
+
+function updateDots() {
+
+    dots.forEach((dot, index) => {
+
+        dot.classList.toggle(
+            "filled",
+            index < enteredPassword.length
+        );
+
+    });
+
+}
+
+
+/* =================================
+   4. CORRECT NUMBER STAR EFFECT
+================================= */
+
+function showStars(button) {
+
+    const stars = ["✦", "✧", "✨", "★", "⋆"];
+
+    for (let i = 0; i < 8; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.innerText =
+            stars[Math.floor(Math.random() * stars.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 35 + Math.random() * 45;
+
+        const x = Math.cos(angle) * distance;
+
+        const y = Math.sin(angle) * distance;
+
+        star.style.setProperty("--x", x + "px");
+
+        star.style.setProperty("--y", y + "px");
+
+        button.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 900);
+
+    }
+
+}
+
+
+/* =================================
+   5. WRONG NUMBER EMOJI
+================================= */
+
+function showWrongEmoji(button) {
+
+    const emoji = document.createElement("div");
+
+    emoji.className = "wrong-emoji";
+
+    emoji.innerText = "😒";
+
+    button.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 1100);
+
+}
+
+
+/* =================================
+   6. SHAKE EFFECT
+================================= */
+
+function shakeKeypad() {
+
+    keypad.classList.remove("shake");
+
+    void keypad.offsetWidth;
+
+    keypad.classList.add("shake");
+
+}
+
+
+/* =================================
+   7. MAIN NUMBER CHECK FUNCTION
+================================= */
+
+function pressNumber(number) {
+
+    if (enteredPassword.length >= secretPassword.length) {
+        return;
+    }
+
+    // Find clicked number button
+
+    const buttons =
+        document.querySelectorAll(".number");
+
+    const button = [...buttons].find(btn =>
+        btn.querySelector("span").innerText === String(number)
+    );
+
+
+    // Check the next expected digit
+
+    const expectedNumber =
+        secretPassword[enteredPassword.length];
+
+
+    if (String(number) === expectedNumber) {
+
+        // Correct number
+
+        showStars(button);
+
+        enteredPassword += String(number);
+
+        updateDots();
+
+
+        // Check complete password
+
+        if (enteredPassword === secretPassword) {
+
+            setTimeout(showSuccess, 900);
+
+        }
+
+    } else {
+
+        // Wrong number
+
+        showWrongEmoji(button);
+
+        shakeKeypad();
+
+    }
+
+}
+
+
+/* =================================
+   8. DELETE LAST DIGIT
+================================= */
+
+function deleteNumber() {
+
+    enteredPassword = enteredPassword.slice(0, -1);
+
+    updateDots();
+
+}
+
+
+/* =================================
+   9. CLEAR PASSWORD
+================================= */
+
+function clearPassword() {
+
+    enteredPassword = "";
+
+    updateDots();
+
+}
+
+
+/* =================================
+   10. SUCCESS SCREEN
+================================= */
+
+function showSuccess() {
+
+    passcodePage.style.display = "none";
+
+    successPage.style.display = "flex";
+
+}
+
+
+/* =================================
+   11. FLOATING BACKGROUND DECORATIONS
+================================= */
+
+const symbols = [
+    "♡", "✧", "🎀","✦", "♥", "✿", "⋆"
+];
+
+function createDecoration() {
+
+    const decoration =
+        document.createElement("div");
+
+    decoration.className = "decoration";
+
+    decoration.innerText =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    decoration.style.left =
+        Math.random() * 100 + "vw";
+
+    decoration.style.fontSize =
+        (12 + Math.random() * 17) + "px";
+
+    decoration.style.animationDuration =
+        (7 + Math.random() * 6) + "s";
+
+    document.getElementById("decorations")
+        .appendChild(decoration);
+
+    setTimeout(() => {
+        decoration.remove();
+    }, 13000);
+
+}
+
+setInterval(createDecoration, 900);
+
+
+/* =================================
+   12. OPEN NEXT PAGE
+================================= */
+
+
+function openSurprise() {
+
+    window.location.href = "gallery.html";
+
+}
+
+
+</script>
+
+</body>
+</html>

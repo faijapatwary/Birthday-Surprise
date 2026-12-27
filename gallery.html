@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memory Gallery </title>
+
+<style>
+
+/* =================================
+   1. GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: #EAD8CD;
+
+    font-family: 'Trebuchet MS', sans-serif;
+
+    position: relative;
+}
+
+
+/* =================================
+   2. BACKGROUND DESIGN
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            #F5E6E2,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            #E6C9B6,
+            transparent 45%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Subtle grain */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    background-image:
+        radial-gradient(#9D7D70 0.5px, transparent 0.5px);
+
+    background-size: 7px 7px;
+}
+
+
+/* =================================
+   3. PINK RIBBON SHAPES
+================================= */
+
+.ribbon {
+    position: fixed;
+
+    width: 280px;
+    height: 110px;
+
+    border: 18px solid rgba(239, 153, 190, 0.45);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.ribbon-one {
+    top: -55px;
+    left: -100px;
+
+    transform: rotate(35deg);
+}
+
+.ribbon-two {
+    bottom: 30px;
+    right: -150px;
+
+    transform: rotate(-35deg);
+}
+
+
+/* =================================
+   4. SPARKLES
+================================= */
+
+.sparkles {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+
+    color: #F3A6C1;
+
+    animation: twinkle 2.5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(45deg);
+    }
+}
+
+
+/* =================================
+   5. HEADER
+================================= */
+
+.header {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 55px 15px 20px;
+}
+
+.small-heading {
+    color: #AD897B;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    color: #795B50;
+
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #A8897C;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   6. SCRAPBOOK BOARD
+================================= */
+
+.scrapbook {
+    width: min(900px, 94vw);
+
+    aspect-ratio: 2 / 3;
+
+    margin: 15px auto 70px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =================================
+   7. POLAROID FRAMES
+================================= */
+
+.polaroid {
+    position: absolute;
+
+    background: #FFFDF8;
+
+    padding: 10px 10px 34px;
+
+    box-shadow:
+        0 10px 25px rgba(95, 66, 55, 0.18),
+        0 2px 5px rgba(95, 66, 55, 0.10);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    cursor: pointer;
+}
+
+
+/* Photo */
+
+.polaroid img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    background: #EAD8CD;
+}
+
+
+/* Hover effect */
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.06) !important;
+
+    z-index: 20 !important;
+
+    box-shadow:
+        0 18px 35px rgba(95,66,55,0.25);
+}
+
+
+/* Date */
+
+.date {
+    position: absolute;
+
+    bottom: 8px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    color: #64564E;
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+}
+
+
+/* Handwritten caption */
+
+.caption {
+    position: absolute;
+
+    bottom: 8px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    font-family: cursive;
+
+    font-style: italic;
+
+    font-size: 15px;
+
+    color: #795B50;
+}
+
+
+/* =================================
+   8. PHOTO POSITIONS
+================================= */
+
+
+/* Top left */
+
+.photo-one {
+    left: 4%;
+    top: 5%;
+
+    width: 43%;
+    height: 19%;
+
+    transform: rotate(-4deg);
+
+    z-index: 2;
+}
+
+
+/* Top right - large portrait */
+
+.photo-two {
+    left: 51%;
+    top: 1%;
+
+    width: 43%;
+    height: 27%;
+
+    transform: rotate(7deg);
+
+    z-index: 3;
+}
+
+
+/* Center - large landscape */
+
+.photo-three {
+    left: 24%;
+    top: 25%;
+
+    width: 51%;
+    height: 23%;
+
+    transform: rotate(2deg);
+
+    z-index: 5;
+}
+
+
+/* Middle left - small portrait */
+
+.photo-four {
+    left: 1%;
+    top: 38%;
+
+    width: 26%;
+    height: 19%;
+
+    transform: rotate(-2deg);
+
+    z-index: 7;
+}
+
+
+/* Middle right - small portrait */
+
+.photo-five {
+    right: 1%;
+    top: 42%;
+
+    width: 27%;
+    height: 18%;
+
+    transform: rotate(3deg);
+
+    z-index: 7;
+}
+
+
+/* Bottom left */
+
+.photo-six {
+    left: 4%;
+    top: 61%;
+
+    width: 41%;
+    height: 21%;
+
+    transform: rotate(10deg);
+
+    z-index: 4;
+}
+
+
+/* Bottom right */
+
+.photo-seven {
+    right: 5%;
+    top: 64%;
+
+    width: 45%;
+    height: 25%;
+
+    transform: rotate(-7deg);
+
+    z-index: 5;
+}
+
+
+/* Bottom center - overlapping Polaroid */
+
+.photo-eight {
+    left: 30%;
+    top: 79%;
+
+    width: 29%;
+    height: 17%;
+
+    transform: rotate(-2deg);
+
+    z-index: 10;
+}
+
+
+/* =================================
+   9. FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+
+    color: #A8897C;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 15px;
+
+    padding: 15px 10px 45px;
+}
+
+/* =================================
+   10. PHOTO VIEWER
+================================= */
+
+.viewer {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(70, 48, 42, 0.78);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+
+    padding: 20px;
+}
+
+.viewer.active {
+    display: flex;
+}
+
+.viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border: 12px solid #FFFDF8;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.close-viewer {
+    position: absolute;
+
+    top: 25px;
+    right: 30px;
+
+    font-size: 35px;
+
+    color: white;
+
+    cursor: pointer;
+
+    background: none;
+    border: none;
+}
+
+
+/* =================================
+   11. MOBILE RESPONSIVE
+================================= */
+
+@media(max-width: 600px) {
+
+    .header {
+        padding-top: 40px;
+    }
+
+    .scrapbook {
+        width: 96vw;
+    }
+
+    .polaroid {
+        padding: 5px 5px 23px;
+    }
+
+    .date {
+        font-size: 9px;
+        bottom: 6px;
+    }
+
+    .caption {
+        font-size: 10px;
+        bottom: 5px;
+    }
+
+    .ribbon {
+        opacity: 0.6;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- Background decorations -->
+
+<div class="ribbon ribbon-one"></div>
+<div class="ribbon ribbon-two"></div>
+
+<div class="sparkles" id="sparkles"></div>
+
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header class="header">
+
+    <div class="small-heading">
+        ✧ A COLLECTION OF HAPPY MEMORIES ✧
+    </div>
+
+    <h1>Cute little chaos <br>(〜￣▽￣)〜</h1><br></h1>
+
+    <p>
+        Every picture tells a little story...
+    </p>
+
+</header>
+
+
+
+<!-- =================================
+     SCRAPBOOK PHOTO COLLAGE
+================================= -->
+
+<main class="scrapbook">
+
+
+    <!-- Photo 1: Top Left -->
+
+    <div class="polaroid photo-one">
+
+<img src="images/memory-1.jpg.jpg" 
+    alt="You are looking good."
+    onclick="openPhoto(this.src)">
+
+        <div class="date">
+            15/11/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 2: Top Right -->
+
+    <div class="polaroid photo-two">
+
+        <img src="images/memory-2.jpeg"
+             alt="Snack partners"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            04/09/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 3: Center -->
+
+    <div class="polaroid photo-three">
+
+        <img src="images/memory-3.jpeg"
+             alt="Our favorite moments"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            01/10/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 4: Middle Left -->
+
+    <div class="polaroid photo-four">
+
+        <img src="images/memory-4.jpg"
+             alt="A sweet moment"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            17/06/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 5: Middle Right -->
+
+    <div class="polaroid photo-five">
+
+        <img src="images/memory-5.jpeg"
+             alt="A lovely memory"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            14/06/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 6: Bottom Left -->
+
+    <div class="polaroid photo-six">
+
+        <img src="images/memory-6.jpeg"
+             alt="Another beautiful memory"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            27/06/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 7: Bottom Right -->
+
+    <div class="polaroid photo-seven">
+
+        <img src="images/memory-7.jpg"
+             alt="My favorite memory"
+             onclick="openPhoto(this.src)">
+
+        <div class="caption">
+            05/07/2026
+        </div>
+
+    </div>
+
+
+
+    <!-- Photo 8: Bottom Center -->
+
+    <div class="polaroid photo-eight">
+
+        <img src="images/memory-8.jpeg"
+             alt="One more little memory"
+             onclick="openPhoto(this.src)">
+
+        <div class="date">
+            01/08/2026
+        </div>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer class="footer">
+
+    Made of little moments and lots of love...
+
+</footer>
+
+<div style="text-align:center; padding:20px 15px 60px; position:relative; z-index:5;">
+
+    <p style="color:#A8897C; margin-bottom:18px;">
+        And there's something more waiting for you... ♡
+    </p>
+
+    <button onclick="window.location.href='letter.html'"
+        style="
+        padding:15px 35px;
+        border:none;
+        border-radius:30px;
+        background:#B88F7D;
+        color:white;
+        font-size:15px;
+        cursor:pointer;
+        ">
+        Want to see it?  :)
+    </button>
+
+</div>
+
+<!-- =================================
+     FULL PHOTO VIEWER
+================================= -->
+
+<div class="viewer" id="viewer">
+
+    <button class="close-viewer"
+            onclick="closePhoto()">
+        ×
+    </button>
+
+    <img id="largePhoto" src="" alt="Memory">
+
+</div>
+
+
+
+
+<script>
+
+/* =================================
+   1. CREATE FLOATING SPARKLES
+================================= */
+
+const sparkleContainer =
+    document.getElementById("sparkles");
+
+const sparkleSymbols = [
+    "✦", "✧", "⋆", "♡", "✩"
+];
+
+
+function createSparkle() {
+
+    const sparkle =
+        document.createElement("span");
+
+    sparkle.className = "sparkle";
+
+    sparkle.innerText =
+        sparkleSymbols[
+            Math.floor(
+                Math.random() * sparkleSymbols.length
+            )
+        ];
+
+    sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+        Math.random() * 100 + "vh";
+
+    sparkle.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    sparkle.style.animationDelay =
+        Math.random() * 2 + "s";
+
+    sparkleContainer.appendChild(sparkle);
+
+}
+
+
+// Create 25 stars
+
+for (let i = 0; i < 25; i++) {
+
+    createSparkle();
+
+}
+
+
+/* =================================
+   2. OPEN PHOTO
+================================= */
+
+function openPhoto(imageSource) {
+
+    document.getElementById("largePhoto").src =
+        imageSource;
+
+    document.getElementById("viewer")
+        .classList.add("active");
+
+}
+
+
+/* =================================
+   3. CLOSE PHOTO
+================================= */
+
+function closePhoto() {
+
+    document.getElementById("viewer")
+        .classList.remove("active");
+
+}
+
+
+/* Click outside photo to close */
+
+document.getElementById("viewer")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            closePhoto();
+
+        }
+
+    });
+
+
+/* Escape key to close */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closePhoto();
+
+    }
+
+});
+
+</script>
+
+
+
+
+<p id="message"></p>
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

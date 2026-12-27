@@ -1,0 +1,123 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffe4ef;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: #fff8fb;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 5px 25px #e8a9c5;
+}
+
+h1 {
+    color: #d65d91;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #a65c7b;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 13px;
+    width: 100%;
+    border: 1px solid #f0b6d0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #e88bb4;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d65d91;
+}
+.polaroid {
+    background: #fffaf5;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.polaroid img {
+    width: 100%;
+    display: block;
+}
+
+.date {
+    color: #66534b;
+    font-size: 14px;
+    margin-top: 12px;
+    font-family: Georgia, serif;
+}
+
+.next-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.next-section p {
+    color: #98796B;
+    margin-bottom: 20px;
+}
+
+.next-section button {
+    background: #B88F7D;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+/* Back to Home Button */
+
+.back-home-section {
+    text-align: center;
+    padding: 40px 20px 60px;
+}
+
+.back-home-section p {
+    color: #98796F;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.back-home-button {
+    display: inline-block;
+    background: #C49A87;
+    color: white;
+    text-decoration: none;
+    padding: 13px 35px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(150, 100, 80, 0.15);
+}
+
+.back-home-button:hover {
+    background: #AD806E;
+    transform: translateY(-4px);
+}
